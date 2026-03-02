@@ -1,0 +1,17 @@
+{% extends "./base.html" %}
+
+{% block title %}Colis suivis{% endblock %}
+ 
+{% block content %}
+<div class="container">
+
+    {% for package in packages %}
+    <em><a href="{% url 'package-detail' package.id %}">Colis {{ package.id }}</a></em>
+    <ul>
+        <li>Numéro de Suivi : {{ package.tracking_number }}</li>
+        <li>Code postal: {{ package.postal_code }}</li>
+    </ul>
+    {% endfor %}
+
+</div>
+{% endblock %} 

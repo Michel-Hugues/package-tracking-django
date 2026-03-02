@@ -1,0 +1,45 @@
+{% extends "./base.html" %}
+
+{% block title %}Détails du Colis - {{ package.tracking_number }}{% endblock %}
+ 
+{% block content %}
+<div class="container">
+
+    <section class="package-summary">
+        <h2>📦 Résumé de votre suivi</h2>
+        <ul>
+            <li><strong>Numéro de Suivi :</strong> {{ package.tracking_number }}</li>
+            <li><strong>Transporteur :</strong> <span style="text-transform: uppercase;">{{ package.carrier_code }}</span></li>
+            <li><strong>Statut actuel :</strong> {{ package.current_status }}</li>
+
+            {% if package.postal_code %}
+                <li><strong>Code postal de livraison :</strong> {{ package.postal_code }}</li>
+            {% endif %}
+        </ul>
+    </section>
+
+    <hr>
+
+    <section class="package-timeline">
+        <h3>🕰️ Historique de livraison</h3>
+        
+        {% if tracking_events %}
+        <ul>
+            {% for event in tracking_events %}
+            <li>
+                <strong>{{ event.date_time_of_event }}</strong><br>
+                Status : <em>{{ event.event_status }}</em><br>
+                Lieu : {{ event.location }} <br>
+                Détail : {{ event.description }}
+            </li>
+            <br>
+            {% endfor %}
+        </ul>
+        {% else %}
+            <p><em>Aucun historique détaillé n'est encore disponible pour ce colis. Revenez un peu plus tard !</em></p>
+        {% endif %}
+
+    </section>
+
+</div>
+{% endblock %} 

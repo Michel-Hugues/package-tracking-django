@@ -1,0 +1,12 @@
+# Fichiers d'environnement et secrets
+.env
+
+# Environnement virtuel
+env
+
+# Base de données locale
+db.sqlite3
+
+# Fichiers cache de Python
+__pycache__/
+*.pyc

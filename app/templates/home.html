@@ -1,0 +1,14 @@
+{% extends "./base.html" %}
+
+{% block title %} Suivre son Colis {% endblock %}
+ 
+{% block content %}
+
+<h1>Suivez vos colis au même endroit</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Suivre</button>
+</form>
+
+{% endblock %} 
