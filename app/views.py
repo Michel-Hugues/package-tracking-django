@@ -22,7 +22,7 @@ def home(request):
                 form.add_error('postal_code', 'Code postal invalide')
                 return render(request, 'home.html', {'form': form})
 
-            # 2. Appel (API) : On attrape les deux variables retorunés dans services.py( Les données API et le transporteur)
+            # 2. Appel (API) : On attrape les deux variables retournés dans services.py( Les données API et le transporteur)
             data_api, the_carrier = create_tracking(tracking_number, postal_code)
             print("RETOUR API : >>", data_api)
 

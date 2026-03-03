@@ -3,43 +3,85 @@
 {% block title %}Détails du Colis - {{ package.tracking_number }}{% endblock %}
  
 {% block content %}
-<div class="container">
+<div class="container mt-5">
 
-    <section class="package-summary">
-        <h2>📦 Résumé de votre suivi</h2>
-        <ul>
-            <li><strong>Numéro de Suivi :</strong> {{ package.tracking_number }}</li>
-            <li><strong>Transporteur :</strong> <span style="text-transform: uppercase;">{{ package.carrier_code }}</span></li>
-            <li><strong>Statut actuel :</strong> {{ package.current_status }}</li>
+    <div class="card shadow-sm mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="card-title text-muted mb-0">Colis suivi</h5>
+                <h2 class="display-6 fw-bold text-primary">{{ package.tracking_number }}</h2>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-dark fs-6">{{ package.carrier_code|upper }}</span>
+            </div>
+        </div>
+    </div>
 
-            {% if package.postal_code %}
-                <li><strong>Code postal de livraison :</strong> {{ package.postal_code }}</li>
-            {% endif %}
-        </ul>
-    </section>
+    <div class="row">
 
-    <hr>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-light fw-hold">
+                    📦 Informations
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Statut Actuel
+                        {% if delivered in package.current_status %}
+                            <span class="badge bg-success rounded-pill">{{ package.current_status }}</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark rounded-pill">{{ package.current_status }}</span>
+                        {% endif %}
+                    </li>
+                    <li class="list-group-item">
+                        <small class="text-muted">Code Postal</small><br>
+                        <strong>{{ package.postal_code|default:"Unknown" }}</strong>
+                    </li>
+                    <li class="list-group-item">
+                        <small class="text-muted">Transporteur</small><br>
+                        <strong>{{ package.carrier_code|title }}</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
 
-    <section class="package-timeline">
-        <h3>🕰️ Historique de livraison</h3>
-        
-        {% if tracking_events %}
-        <ul>
-            {% for event in tracking_events %}
-            <li>
-                <strong>{{ event.date_time_of_event }}</strong><br>
-                Status : <em>{{ event.event_status }}</em><br>
-                Lieu : {{ event.location }} <br>
-                Détail : {{ event.description }}
-            </li>
-            <br>
-            {% endfor %}
-        </ul>
-        {% else %}
-            <p><em>Aucun historique détaillé n'est encore disponible pour ce colis. Revenez un peu plus tard !</em></p>
-        {% endif %}
+        <div class="col-md-8">
+            <div class="card-shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    📍 Historique du trajet
+                </div>
+                <div class="card-body">
+                    {% if tracking_events %}
+                        <div class="mt-3">
+                            {% for event in tracking_events %}
+                                <div class="timeline-item">
+                                    <p class="text-muted small mb-1">
+                                        📅{{ event.date_time_of_event }}
+                                    </p>
+                                    <h5 class="fw-bold">{{ event.event_status }}</h5>
+                                    <p class="mb-0 text-secondary">
+                                        {{ event.description }}
+                                        {% if event.location %}
+                                            <br>📍 <em>{{ event.location }}</em>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center p-5">
+                            <p class="text-muted">En attente d'infromations...</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
 
-    </section>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary">⬅ Faire un nouveau suivi</a>
+    </div>
 
 </div>
 {% endblock %} 

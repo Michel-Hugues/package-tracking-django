@@ -1,17 +1,57 @@
 {% extends "./base.html" %}
 
-{% block title %}Colis suivis{% endblock %}
- 
+{% block title %}Mes Colis Suivis{% endblock %}
+
 {% block content %}
-<div class="container">
+<div class="container mt-5">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📦 Mes Colis Suivis</h2>
+        <a href="{% url 'home' %}" class="btn btn-primary">+ Nouveau suivi</a>
+    </div>
 
-    {% for package in packages %}
-    <em><a href="{% url 'package-detail' package.id %}">Colis {{ package.id }}</a></em>
-    <ul>
-        <li>Numéro de Suivi : {{ package.tracking_number }}</li>
-        <li>Code postal: {{ package.postal_code }}</li>
-    </ul>
-    {% endfor %}
+    <div class="row">
+        
+        {% for package in packages %}
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                
+                <div class="card shadow-sm h-100 border-0 rounded-3">
+                    <div class="card-body">
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-secondary text-uppercase">{{ package.carrier_code|default:"Autre" }}</span>
+                            
+                            {% if "delivered" in package.current_status  %}
+                                <span class="badge bg-success rounded-pill">{{ package.current_status }}</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark rounded-pill">{{ package.current_status|default:"En cours" }}</span>
+                            {% endif %}
+                        </div>
 
+                        <h4 class="card-title fw-bold text-primary mb-3">
+                            {{ package.tracking_number }}
+                        </h4>
+                        
+                        <p class="card-text text-muted small mb-4">
+                            📍 Code postal : <strong>{{ package.postal_code|default:"Non renseigné" }}</strong>
+                        </p>
+
+                        <a href="{% url 'package-detail' package.id %}" class="btn btn-outline-primary w-100">
+                            🔍 Voir l'historique
+                        </a>
+                        
+                    </div>
+                </div>
+
+            </div>
+
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <h4 class="text-muted mb-3">Vous n'avez encore aucun colis enregistré.</h4>
+                <p class="text-secondary">Ajoutez votre premier numéro de suivi pour commencer.</p>
+            </div>
+        {% endfor %}
+
+    </div>
 </div>
-{% endblock %} 
+{% endblock %}

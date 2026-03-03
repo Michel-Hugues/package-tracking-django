@@ -1,20 +1,56 @@
-<html>
+<!doctype html>
+<html lang="fr">
     <head>
-        <title>{% block title %}{% endblock %}</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width-device-width, initial-scale=1">
+        <title>{% block title %}Suivi Colis{% endblock %}</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+        <style>
+            .timeline-item{
+                border-left: 2px solid #dee2e6;
+                padding-left: 20px;
+                padding-bottom: 20px;
+                position: relative;
+            }
+
+            .timeline-item::before{
+                content: '';
+                width: 12px;
+                height: 12px;
+                background: #0d6efd;
+                border-radius: 50%;
+
+                /* On positionne ce point PAR DESSUS la ligne grise */
+                position: absolute;
+                left: -7px;
+                top: 5px;
+            }
+
+            .timeline-item:last-child{
+                border-left: transparent;
+            }
+        </style>
     </head>
     <body>
-
         {% block content %}{% endblock %}
 
-        <footer>
-            <nav>
-                <a href="{% url 'home' %}">Home</a>
-                <a href="{% url 'package-list' %}">Voir tous les colis</a>
-            </nav>
-            <p>                        
+        <footer class="mt-5 py-4 border-top bg-light">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center">
+                
+                <p class="col-md-4 mb-0 text-muted fw-bold">
+                    &copy; Michel 2026 
+                </p>
 
-            </p>
-            <b> &copy; Michel 2026 </b>
+                <ul class="nav col-md-4 justify-content-end list-unstyled d-flex mb-0">
+                    <li class="nav-item">
+                        <a href="{% url 'home' %}" class="nav-link px-2 text-muted">Suivre un Colis</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a href="{% url 'package-list' %}" class="nav-link px-2 text-muted">Voir tous les colis</a>
+                    </li>
+                </ul>
+
+            </div>
         </footer>
     </body>
 </html>
